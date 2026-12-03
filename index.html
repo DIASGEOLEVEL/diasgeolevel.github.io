@@ -488,7 +488,8 @@
     .parts-list li small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
 
     /* МОДЕЛИ */
-    .brands { display: grid; gap: 22px; }
+    .brands { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; align-items: start; }
+    .brands-note { margin: 26px 0 0; color: var(--muted); }
     .brand-row h3 { margin: 0 0 10px; font-size: 15px; color: var(--muted); font-weight: 700; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -681,6 +682,7 @@
       .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
       .split, .faq-grid, .contact-card { grid-template-columns: 1fr; }
       .faq-grid { gap: 8px; }
+      .brands { grid-template-columns: 1fr; }
       .contact-list { border-left: 0; border-top: 1px solid rgba(255,255,255,0.12); }
     }
 
@@ -887,36 +889,62 @@
         <div class="brands">
           <div class="brand-row">
             <h3>Leica</h3>
-            <div class="chips">
-              <span class="chip">Leica NA320</span><span class="chip">Leica NA324</span><span class="chip">Leica NA332</span>
-              <span class="chip">Leica NA520</span><span class="chip">Leica NA524</span><span class="chip">Leica NA532</span>
-              <span class="chip">Leica NA720</span><span class="chip">Leica NA724</span><span class="chip">Leica NA728</span>
-              <span class="chip">Leica NA730</span><span class="chip">Leica NA730 Plus</span>
-            </div>
+            <div class="chips"><span class="chip">Leica NA320</span><span class="chip">Leica NA324</span><span class="chip">Leica NA332</span><span class="chip">Leica NA520</span><span class="chip">Leica NA524</span><span class="chip">Leica NA532</span><span class="chip">Leica NA720</span><span class="chip">Leica NA724</span><span class="chip">Leica NA728</span><span class="chip">Leica NA730</span><span class="chip">Leica NA730 Plus</span><span class="chip">Leica NA2</span><span class="chip">Leica NAK2</span></div>
           </div>
           <div class="brand-row">
             <h3>Topcon</h3>
-            <div class="chips">
-              <span class="chip">Topcon AT-B4A</span><span class="chip">Topcon AT-B3A</span><span class="chip">Topcon AT-B2</span>
-            </div>
+            <div class="chips"><span class="chip">Topcon AT-B2</span><span class="chip">Topcon AT-B3</span><span class="chip">Topcon AT-B3A</span><span class="chip">Topcon AT-B4</span><span class="chip">Topcon AT-B4A</span></div>
           </div>
           <div class="brand-row">
             <h3>Trimble Spectra Precision</h3>
-            <div class="chips">
-              <span class="chip">Trimble Spectra Precision AL20M</span><span class="chip">Trimble Spectra Precision AL24M</span>
-              <span class="chip">Trimble Spectra Precision AL28M</span><span class="chip">Trimble Spectra Precision AL28A</span>
-              <span class="chip">Trimble Spectra Precision AL32A</span>
-            </div>
+            <div class="chips"><span class="chip">Spectra Precision AL20M</span><span class="chip">Spectra Precision AL24M</span><span class="chip">Spectra Precision AL24A</span><span class="chip">Spectra Precision AL28M</span><span class="chip">Spectra Precision AL28A</span><span class="chip">Spectra Precision AL32A</span></div>
           </div>
           <div class="brand-row">
-            <h3>Другие производители</h3>
-            <div class="chips">
-              <span class="chip">Sokkia</span><span class="chip">Nikon</span><span class="chip">Bosch</span><span class="chip">CONDTROL</span>
-              <span class="chip">SETL</span><span class="chip">CROWN</span><span class="chip">SOUTH</span><span class="chip">Геокурс</span>
-              <span class="chip">УОМЗ</span><span class="chip">RGK</span><span class="chip">Зубр</span><span class="chip more">и другие</span>
-            </div>
+            <h3>Sokkia</h3>
+            <div class="chips"><span class="chip">Sokkia B20</span><span class="chip">Sokkia B30</span><span class="chip">Sokkia B30A</span><span class="chip">Sokkia B40</span><span class="chip">Sokkia B40A</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>Nikon</h3>
+            <div class="chips"><span class="chip">Nikon AS-2</span><span class="chip">Nikon AS-2C</span><span class="chip">Nikon AE-7</span><span class="chip">Nikon AE-7C</span><span class="chip">Nikon AP-8</span><span class="chip">Nikon AC-2S</span><span class="chip">Nikon AX-2S</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>Bosch</h3>
+            <div class="chips"><span class="chip">Bosch GOL 20 D</span><span class="chip">Bosch GOL 20 G</span><span class="chip">Bosch GOL 26 D</span><span class="chip">Bosch GOL 26 G</span><span class="chip">Bosch GOL 32 D</span><span class="chip">Bosch GOL 32 G</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>CONDTROL</h3>
+            <div class="chips"><span class="chip">CONDTROL 20X</span><span class="chip">CONDTROL 24X</span><span class="chip">CONDTROL 32X</span><span class="chip">CONDTROL Spektra 32</span><span class="chip">CONDTROL Spektra 38</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>SETL</h3>
+            <div class="chips"><span class="chip">SETL AL-20</span><span class="chip">SETL AT-20D</span><span class="chip">SETL AT-24D</span><span class="chip">SETL DSZ3</span><span class="chip">SETL Vega L24</span><span class="chip">SETL Vega L30</span><span class="chip">SETL Vega L32C</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>CROWN</h3>
+            <div class="chips"><span class="chip">CROWN CT44043</span><span class="chip">CROWN CT44044</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>SOUTH</h3>
+            <div class="chips"><span class="chip">SOUTH NL20</span><span class="chip">SOUTH NL24</span><span class="chip">SOUTH NL28</span><span class="chip">SOUTH NL32</span><span class="chip">SOUTH NL-C32</span><span class="chip">SOUTH DSZ2</span><span class="chip">SOUTH DSZ3</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>Геокурс</h3>
+            <div class="chips"><span class="chip">Геокурс GTX 20</span><span class="chip">Геокурс GTX 24</span><span class="chip">Геокурс GTX 24A</span><span class="chip">Геокурс GTX 28</span><span class="chip">Геокурс GTX 28A</span><span class="chip">Геокурс GTX 32</span><span class="chip">Геокурс GTX 32A</span><span class="chip">Геокурс GTX 120</span><span class="chip">Геокурс GTX 124</span><span class="chip">Геокурс GTX 128</span><span class="chip">Геокурс GTX 130</span><span class="chip">Геокурс GTX 132</span><span class="chip">Геокурс GTX 132A</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>УОМЗ</h3>
+            <div class="chips"><span class="chip">УОМЗ 3Н-5Л</span><span class="chip">УОМЗ 3Н-2КЛ</span><span class="chip">УОМЗ 3Н-3КЛ</span><span class="chip">УОМЗ 4Н-2КЛ</span><span class="chip">УОМЗ 4Н-3КЛ</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>RGK</h3>
+            <div class="chips"><span class="chip">RGK C-20</span><span class="chip">RGK C-24</span><span class="chip">RGK C-28</span><span class="chip">RGK C-32</span><span class="chip">RGK N-24</span><span class="chip">RGK N-28</span><span class="chip">RGK N-30</span><span class="chip">RGK N-32</span><span class="chip">RGK N-38</span></div>
+          </div>
+          <div class="brand-row">
+            <h3>Зубр</h3>
+            <div class="chips"><span class="chip">Зубр НОП-32</span><span class="chip">Зубр НОУ-32</span></div>
           </div>
         </div>
+        <p class="brands-note">…и нивелиры других производителей.</p>
       </div>
     </section>
 
