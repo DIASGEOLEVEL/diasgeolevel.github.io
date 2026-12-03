@@ -8,7 +8,7 @@
   <title>Центр по ремонту нивелиров в Астане на Куйши Дина 30/1</title>
   <meta name="description" content="Ремонт, поверка, калибровка и юстировка оптических и лазерных нивелиров в Астане. Принимаем б/у и сломанные приборы. В наличии штативы, рейки и запчасти.">
   <link rel="canonical" href="https://diasgeolevel.kz/">
-  <meta name="theme-color" content="#071a3a">
+  <meta name="theme-color" content="#0b2547">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
@@ -73,17 +73,17 @@
 
   <style>
     :root {
-      --bg: #071a3a;
-      --bg-2: #0b2554;
-      --panel: #0d2a5c;
-      --line: rgba(255, 255, 255, 0.09);
-      --text: #ffffff;
-      --muted: #a9b7d0;
-      --accent: #ffc531;
-      --accent-ink: #1a1300;
-      --red: #e2262d;
-      --green: #12a150;
-      --radius: 18px;
+      --navy: #0b2547;
+      --navy-2: #081b36;
+      --black: #0d1014;
+      --text: #111418;
+      --muted: #5c6672;
+      --line: #e1e4e8;
+      --grey: #f3f4f6;
+      --red: #e20015;
+      --red-hover: #c00012;
+      --blue: #007bc0;
+      --radius: 12px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -93,7 +93,7 @@
     body {
       margin: 0;
       font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
+      background: #ffffff;
       color: var(--text);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
@@ -112,10 +112,9 @@
 
     /* ВЕРХНЯЯ ПАНЕЛЬ */
     .top {
-      background: #051430;
-      border-bottom: 1px solid var(--line);
+      background: var(--black);
       font-size: 14px;
-      color: var(--muted);
+      color: #b5bcc6;
     }
 
     .top .wrap {
@@ -124,29 +123,22 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px 24px;
-      padding-top: 10px;
-      padding-bottom: 10px;
+      padding-top: 9px;
+      padding-bottom: 9px;
     }
 
     .top-group { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-
     .top a, .top span { text-decoration: none; white-space: nowrap; }
-    .top a:hover { color: var(--text); }
+    .top a:hover { color: #fff; }
 
-    .open-now {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #d5f5e2;
-    }
+    .open-now { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
 
     .open-now::before {
       content: "";
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #2ee07a;
-      box-shadow: 0 0 0 4px rgba(46, 224, 122, 0.18);
+      background: #2ecc71;
     }
 
     /* НАВИГАЦИЯ */
@@ -154,10 +146,21 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 26, 58, 0.86);
-      backdrop-filter: saturate(140%) blur(12px);
-      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+    }
+
+    /* тонкая красно-синяя полоса сверху */
+    .nav::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red) 0 50%, var(--blue) 50% 100%);
     }
 
     .nav .wrap {
@@ -176,13 +179,14 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       font-size: 17px;
+      color: var(--text);
     }
 
     .logo-mark {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: var(--accent);
+      border-radius: 8px;
+      background: var(--red);
       display: grid;
       place-items: center;
     }
@@ -197,40 +201,39 @@
 
     .nav-links { display: flex; gap: 28px; font-weight: 600; font-size: 15px; }
     .nav-links a { text-decoration: none; color: var(--muted); transition: color .2s; }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--red); }
 
     .nav-phone {
       text-decoration: none;
       font-weight: 700;
       padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 197, 49, 0.45);
-      color: var(--accent);
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
       white-space: nowrap;
       transition: background .2s;
     }
 
-    .nav-phone:hover { background: rgba(255, 197, 49, 0.1); }
+    .nav-phone:hover { background: var(--red-hover); }
 
     /* HERO */
     .hero {
       position: relative;
       overflow: hidden;
       padding: 72px 0 64px;
+      color: #fff;
       background:
-        radial-gradient(900px 500px at 85% 10%, rgba(255, 197, 49, 0.12), transparent 60%),
-        radial-gradient(700px 500px at 0% 100%, rgba(40, 110, 255, 0.22), transparent 60%),
-        linear-gradient(180deg, var(--bg-2), var(--bg));
+        radial-gradient(800px 480px at 90% 0%, rgba(0, 123, 192, 0.35), transparent 60%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
     }
 
-    /* сетка, как на миллиметровке */
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
       background-size: 40px 40px;
       mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
       -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
@@ -240,8 +243,8 @@
     .hero .wrap.hero-grid {
       position: relative;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 56px;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
       align-items: center;
     }
 
@@ -253,46 +256,44 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: #c9d3e0;
       margin-bottom: 18px;
     }
 
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 2px;
-      background: var(--accent);
-    }
+    .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--red); }
 
     h1 {
-      font-size: clamp(34px, 5.2vw, 60px);
+      font-size: clamp(34px, 5vw, 58px);
       line-height: 1.05;
       letter-spacing: -0.02em;
       font-weight: 800;
       margin: 0 0 22px;
     }
 
-    h1 span { color: var(--accent); }
+    h1 span {
+      color: #fff;
+      background: linear-gradient(transparent 82%, var(--red) 82%);
+    }
 
     .services-title {
       margin: 0 0 26px;
       font-size: clamp(16px, 1.8vw, 19px);
       font-weight: 500;
-      color: var(--muted);
+      color: #c9d3e0;
       line-height: 1.6;
     }
 
-    .services-title b { color: var(--text); font-weight: 700; }
+    .services-title b { color: #fff; font-weight: 700; }
 
     .badge {
       display: flex;
       align-items: center;
       gap: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 4px solid var(--red);
       padding: 14px 18px;
-      border-radius: 14px;
+      border-radius: 10px;
       font-weight: 700;
       margin-bottom: 30px;
       max-width: 520px;
@@ -311,66 +312,58 @@
       min-width: 160px;
       height: 54px;
       padding: 0 24px;
-      border-radius: 14px;
+      border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
       font-size: 16px;
       color: #ffffff;
-      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      transition: transform .2s ease, background .2s ease;
     }
 
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-    .call { background: var(--red); box-shadow: 0 10px 26px -10px rgba(226, 38, 45, 0.8); }
-    .wa { background: var(--green); box-shadow: 0 10px 26px -10px rgba(18, 161, 80, 0.8); }
-    .map { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); }
+    .call { background: var(--red); }
+    .call:hover { background: var(--red-hover); }
+    .wa { background: var(--blue); }
+    .wa:hover { background: #00669f; }
+    .map { background: transparent; border: 1.5px solid rgba(255,255,255,0.5); }
+    .map:hover { background: rgba(255,255,255,0.1); }
 
-    /* ФОТО */
+    /* ФОТО — все одинакового размера */
     .equipment {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
 
     .equipment-item {
-      position: relative;
+      margin: 0;
       border-radius: var(--radius);
       overflow: hidden;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7);
-      aspect-ratio: 1 / 1;
-    }
-
-    .equipment-item:first-child {
-      grid-row: span 2;
-      aspect-ratio: auto;
+      background: #fff;
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
     }
 
     .equipment-item img {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 3 / 4;
+      height: auto;
       object-fit: cover;
       transition: transform .5s ease;
     }
 
-    .equipment-item:hover img { transform: scale(1.05); }
+    .equipment-item:hover img { transform: scale(1.04); }
 
     .equipment-item h3 {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
       margin: 0;
+      padding: 10px 12px;
       font-size: 14px;
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(5, 20, 48, 0.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      color: var(--text);
+      text-align: center;
+      border-top: 3px solid var(--red);
     }
 
     /* ЦИФРЫ */
@@ -379,21 +372,20 @@
       margin-top: 56px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(5, 20, 48, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
     }
 
     .stat { padding: 22px 24px; }
     .stat + .stat { border-left: 1px solid var(--line); }
-    .stat strong { display: block; font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .stat strong { display: block; font-size: 22px; font-weight: 800; color: var(--red); line-height: 1.2; }
     .stat span { font-size: 14px; color: var(--muted); }
 
     /* СЕКЦИИ */
     section.block { padding: 84px 0; }
-    section.block.alt { background: #061633; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    section.block.alt { background: var(--grey); }
 
     .section-head { max-width: 680px; margin-bottom: 40px; }
     .section-head h2 {
@@ -402,97 +394,86 @@
       letter-spacing: -0.015em;
       margin: 0 0 12px;
     }
+    .section-head h2::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 4px;
+      margin-top: 14px;
+      background: var(--red);
+    }
     .section-head p { margin: 0; color: var(--muted); font-size: 17px; }
 
     /* УСЛУГИ */
-    .services {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
+    .services { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 
     .service {
-      background: linear-gradient(180deg, var(--panel), rgba(13, 42, 92, 0.4));
+      background: var(--grey);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 24px 20px;
-      transition: transform .25s ease, border-color .25s ease;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
     }
 
-    .service:hover { transform: translateY(-4px); border-color: rgba(255, 197, 49, 0.45); }
-
-    .service .num {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-    }
-
+    .service:hover { transform: translateY(-4px); border-color: var(--red); background: #fff; }
+    .service .num { font-size: 13px; font-weight: 800; color: var(--red); letter-spacing: 0.1em; }
     .service h3 { margin: 26px 0 0; font-size: 19px; }
 
     /* ПРЕИМУЩЕСТВА */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
     .feature {
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 26px 22px;
-      background: rgba(255, 255, 255, 0.025);
+      background: #fff;
     }
 
     .feature .ico {
       width: 46px;
       height: 46px;
-      border-radius: 12px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
-      background: rgba(255, 197, 49, 0.12);
-      color: var(--accent);
+      background: rgba(0, 123, 192, 0.1);
+      color: var(--blue);
       margin-bottom: 18px;
     }
 
     .feature h3 { margin: 0; font-size: 17px; line-height: 1.35; }
 
     /* ПРИЁМ / НАЛИЧИЕ */
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
     .parts-card {
       border-radius: var(--radius);
       padding: 34px;
       border: 1px solid var(--line);
-      background: var(--panel);
+      background: var(--grey);
     }
 
-    .parts-card.highlight {
-      background:
-        radial-gradient(500px 260px at 100% 0%, rgba(255, 197, 49, 0.16), transparent 70%),
-        var(--panel);
-      border-color: rgba(255, 197, 49, 0.35);
-    }
-
+    .parts-card.highlight { background: var(--navy); border-color: var(--navy); color: #fff; }
     .parts-card h2 { margin: 0 0 12px; font-size: 26px; line-height: 1.2; }
-    .parts-card h3 { margin: 26px 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
-    .parts-card p { margin: 0; color: #d7e0ef; }
-    .parts-card p b { color: var(--text); }
+    .parts-card h3 { margin: 26px 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); }
+    .parts-card.highlight h3 { color: #ff5a66; }
+    .parts-card p { margin: 0; color: var(--muted); }
+    .parts-card.highlight p { color: #c9d3e0; }
+    .parts-card p b { color: inherit; }
+    .parts-card.highlight p b { color: #fff; }
 
     .parts-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 
     .parts-list li {
       position: relative;
       padding: 12px 14px 12px 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
       font-weight: 600;
       font-size: 15px;
     }
+
+    .parts-card.highlight .parts-list li { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.1); }
 
     .parts-list li::before {
       content: "";
@@ -503,7 +484,7 @@
       height: 18px;
       margin-top: -9px;
       border-radius: 50%;
-      background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1300' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
+      background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
     }
 
     .parts-list li small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
@@ -517,24 +498,26 @@
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.04);
+      background: #fff;
       font-size: 14px;
       font-weight: 600;
       white-space: nowrap;
     }
 
-    .chip.more { border-style: dashed; color: var(--accent); border-color: rgba(255,197,49,0.45); }
+    .chip.more { border-style: dashed; color: var(--red); border-color: var(--red); }
 
     /* FAQ */
     .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
 
     details {
       border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 16px;
+      background: var(--grey);
+      border-radius: var(--radius);
       margin-bottom: 12px;
       overflow: hidden;
     }
+
+    details[open] { background: #fff; border-color: #cfd4da; }
 
     summary {
       list-style: none;
@@ -558,55 +541,53 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: rgba(255, 197, 49, 0.14);
-      color: var(--accent);
+      background: var(--red);
+      color: #fff;
       font-size: 20px;
       font-weight: 600;
       transition: transform .25s ease;
     }
 
     details[open] summary::after { transform: rotate(45deg); }
-    details p { margin: 0; padding: 0 22px 20px; color: #cdd7e8; font-size: 16px; }
+    details p { margin: 0; padding: 0 22px 20px; color: var(--muted); font-size: 16px; }
 
     /* КОНТАКТЫ */
     .contact-card {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
-      gap: 0;
-      border-radius: 24px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(255, 197, 49, 0.3);
+      color: #fff;
       background:
-        radial-gradient(600px 300px at 0% 0%, rgba(255, 197, 49, 0.14), transparent 70%),
-        var(--panel);
+        radial-gradient(600px 300px at 100% 0%, rgba(0, 123, 192, 0.35), transparent 70%),
+        var(--navy);
     }
 
     .contact-main { padding: 44px; }
     .contact-main h2 { margin: 0 0 10px; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; }
-    .contact-main p { margin: 0 0 28px; color: var(--muted); }
+    .contact-main p { margin: 0 0 28px; color: #c9d3e0; }
 
-    .contact-list { padding: 44px; border-left: 1px solid var(--line); display: grid; gap: 22px; align-content: center; }
-    .contact-list div span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    .contact-list { padding: 44px; border-left: 1px solid rgba(255,255,255,0.12); display: grid; gap: 22px; align-content: center; }
+    .contact-list div span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #9fb0c6; margin-bottom: 4px; font-weight: 700; }
     .contact-list a, .contact-list strong { font-size: 18px; font-weight: 700; text-decoration: none; }
-    .contact-list a:hover { color: var(--accent); }
+    .contact-list a:hover { color: #ff5a66; }
 
     /* СОЦСЕТИ */
-    .socials { padding: 56px 0; text-align: center; }
+    .socials { padding: 56px 0; text-align: center; background: var(--grey); }
     .socials h2 { margin: 0 0 20px; font-size: 18px; color: var(--muted); font-weight: 600; }
     .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
     .social-links a {
       width: 52px;
       height: 52px;
-      border-radius: 14px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
       text-decoration: none;
       font-size: 19px;
       font-weight: 800;
       color: #fff;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.05);
+      background: #2a3038;
       transition: transform .25s ease, background .25s ease;
     }
 
@@ -619,10 +600,10 @@
     .youtube:hover { background: #ff0000; }
 
     footer {
-      border-top: 1px solid var(--line);
+      background: var(--black);
       padding: 24px 0 28px;
       font-size: 14px;
-      color: #7f8fab;
+      color: #8b939e;
     }
 
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
@@ -634,16 +615,15 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(5, 20, 48, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.97);
       border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       z-index: 1000;
       gap: 10px;
     }
 
-    .mobile-sticky-bar a { flex: 1; height: 48px; font-size: 15px; min-width: auto; box-shadow: none; }
+    .mobile-sticky-bar a { flex: 1; height: 48px; font-size: 15px; min-width: auto; }
 
     /* АДАПТИВ */
     @media (max-width: 1020px) {
@@ -660,7 +640,7 @@
       .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
       .split, .faq-grid, .contact-card { grid-template-columns: 1fr; }
       .faq-grid { gap: 8px; }
-      .contact-list { border-left: 0; border-top: 1px solid var(--line); }
+      .contact-list { border-left: 0; border-top: 1px solid rgba(255,255,255,0.12); }
     }
 
     @media (max-width: 600px) {
@@ -673,6 +653,8 @@
       .nav-phone { display: none; }
       .actions { flex-direction: column; }
       .btn { width: 100%; }
+      .equipment { gap: 8px; }
+      .equipment-item h3 { font-size: 12px; padding: 8px 6px; }
       .services { grid-template-columns: 1fr 1fr; }
       .services .service:last-child { grid-column: span 2; }
       .features { grid-template-columns: 1fr; }
@@ -713,7 +695,7 @@
     <div class="wrap">
       <a class="logo" href="#" aria-label="DIAS GEO LEVEL — на главную">
         <span class="logo-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1300" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h14l3 3-3 3H3z"/><path d="M8 15v6M5 21h6"/><circle cx="7" cy="12" r="1.2" fill="#1a1300"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h14l3 3-3 3H3z"/><path d="M8 15v6M5 21h6"/><circle cx="7" cy="12" r="1.2" fill="#ffffff"/></svg>
         </span>
         <span>DIAS GEO LEVEL<small>Сервис нивелиров · Астана</small></span>
       </a>
@@ -742,7 +724,7 @@
           </h2>
 
           <div class="badge">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffc531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/><path d="m9.5 9 1.8 1.8L14.8 7.3"/></svg>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ff5a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/><path d="m9.5 9 1.8 1.8L14.8 7.3"/></svg>
             Сертификат о метрологической поверке нивелира на 1 год
           </div>
 
@@ -756,15 +738,15 @@
         <!-- ФОТОГРАФИИ -->
         <div class="equipment">
           <div class="equipment-item">
-            <img src="images/Leica_NA720_2.jpg" alt="Ремонт и калибровка оптических нивелиров Leica в Астане" width="400" height="520" fetchpriority="high">
+            <img src="images/Leica_NA720_2.jpg" alt="Ремонт и калибровка оптических нивелиров Leica в Астане" width="300" height="400" fetchpriority="high">
             <h3>Leica</h3>
           </div>
           <div class="equipment-item">
-            <img src="images/Trimble_AL28A_2.jpg" alt="Ремонт и поверка оптических нивелиров Trimble в Астане" width="300" height="300" loading="lazy">
+            <img src="images/Trimble_AL28A_2.jpg" alt="Ремонт и поверка оптических нивелиров Trimble в Астане" width="300" height="400" loading="lazy">
             <h3>Trimble</h3>
           </div>
           <div class="equipment-item">
-            <img src="images/BOSCH_GOL_32D_2.jpg" alt="Обслуживание и ремонт нивелиров BOSCH в Астане" width="300" height="300" loading="lazy">
+            <img src="images/BOSCH_GOL_32D_2.jpg" alt="Обслуживание и ремонт нивелиров BOSCH в Астане" width="300" height="400" loading="lazy">
             <h3>BOSCH</h3>
           </div>
         </div>
