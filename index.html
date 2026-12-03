@@ -504,6 +504,49 @@
 
     .chip.more { border-style: dashed; color: #ff5a66; border-color: #ff5a66; }
 
+    /* ОТЗЫВЫ */
+    section.reviews { background: var(--black); }
+    .ratings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+    .rating-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--card);
+      text-decoration: none;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .rating-card:hover { border-color: var(--red); transform: translateY(-3px); }
+    .rating-card .score { font-size: 40px; font-weight: 800; line-height: 1; }
+    .rating-card .src { font-weight: 800; font-size: 17px; }
+    .rating-card .meta { font-size: 14px; color: var(--muted); }
+    .stars { color: #ff3b4a; letter-spacing: 2px; font-size: 15px; }
+    .reviews-grid { columns: 3 300px; column-gap: 14px; }
+    .review {
+      break-inside: avoid;
+      margin: 0 0 14px;
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .review p { margin: 10px 0 16px; font-size: 16px; }
+    .review footer {
+      background: none;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .review footer b { color: var(--text); }
+    .reviews-more { margin-top: 18px; text-align: center; color: var(--muted); font-size: 15px; }
+    .reviews-more a { color: #fff; font-weight: 700; }
+    @media (max-width: 860px) { .ratings { grid-template-columns: 1fr; } }
+
     /* FAQ */
     .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
 
@@ -701,6 +744,7 @@
         <a href="#services">Услуги</a>
         <a href="#buy">Скупка и аксессуары</a>
         <a href="#models">Модели</a>
+        <a href="#reviews">Отзывы</a>
         <a href="#faq">Вопросы</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -873,6 +917,76 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="block reviews" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Отзывы клиентов</h2>
+          <p>Настоящие отзывы с 2ГИС, Яндекс Карт и Google Maps.</p>
+        </div>
+
+        <div class="ratings">
+          <a class="rating-card" href="https://2gis.kz/astana/firm/70000001111395267/tab/reviews" target="_blank" rel="noopener noreferrer">
+            <span class="score">5,0</span>
+            <span><span class="src">2ГИС</span><br><span class="stars">★★★★★</span><br><span class="meta">68 оценок · 50 отзывов</span></span>
+          </a>
+          <a class="rating-card" href="https://yandex.kz/maps/org/nivelirler_zhondeu/142246813332/reviews/" target="_blank" rel="noopener noreferrer">
+            <span class="score">4,7</span>
+            <span><span class="src">Яндекс Карты</span><br><span class="stars">★★★★★</span><br><span class="meta">8 оценок · 4 отзыва</span></span>
+          </a>
+          <a class="rating-card" href="https://maps.google.com/?cid=6661088639243823043" target="_blank" rel="noopener noreferrer">
+            <span class="score">5,0</span>
+            <span><span class="src">Google Maps</span><br><span class="stars">★★★★★</span><br><span class="meta">6 отзывов</span></span>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review">
+            <span class="stars">★★★★★</span>
+            <p>Мастер Александр профи в своём деле, всё четко как сказал по срокам и качеству так и сделал!!! Всем коллегам советую!!!</p>
+            <footer><b>Азамат Абашев</b><span>2ГИС · июнь 2026</span></footer>
+          </article>
+          <article class="review">
+            <span class="stars">★★★★★</span>
+            <p>Александр, отличный специалист! Отремонтировал тахеометр и целую кучу денег мне сэкономил! Думал новый придется брать, а нет, старый еще поработает 🤝</p>
+            <footer><b>Андрей Останин</b><span>2ГИС · сентябрь 2026</span></footer>
+          </article>
+          <article class="review">
+            <span class="stars">★★★★★</span>
+            <p>Принесла три сломанных в хлам нивелира из них сделали один рабочий, 3 месяца работает, нареканий нет. Ещё и объяснили как правильно пользоваться нивелиром чтобы долго прослужил</p>
+            <footer><b>Айана</b><span>2ГИС · сентябрь 2026</span></footer>
+          </article>
+          <article class="review">
+            <span class="stars">★★★★★</span>
+            <p>Второй год подряд настраиваем тут нивелиры, советую качественно и быстро делают!</p>
+            <footer><b>Ян Петров</b><span>2ГИС · апрель 2026</span></footer>
+          </article>
+          <article class="review">
+            <span class="stars">★★★★★</span>
+            <p>Ребята откалибровали лазерные уровни. Недорого и быстро. Дали рекомендации как обращаться с инструментом. Одним словом: молодцы!</p>
+            <footer><b>Армен Адамян</b><span>2ГИС · сентябрь 2026</span></footer>
+          </article>
+          <article class="review">
+            <span class="stars">★★★★★</span>
+            <p>Сдавал нивелир на поверку. Работу выполнили оперативно, всё сделали качественно и в срок. Спасибо за профессионализм, внимательное отношение и отличный сервис. Буду обращаться еще. Рекомендую!</p>
+            <footer><b>Бекболат Бегалин</b><span>2ГИС · июль 2026</span></footer>
+          </article>
+          <article class="review">
+            <span class="stars">★★★★★</span>
+            <p>Сдавала в ремонт пару нивелиров Краун и Бош, Один упал, другой долго лежал и сбился. Нужно было сделать быстро за один день и сделали. Спасибо Александру!</p>
+            <footer><b>Teacher Weaver</b><span>2ГИС · сентябрь 2026</span></footer>
+          </article>
+          <article class="review">
+            <span class="stars">★★★★★</span>
+            <p>Все выполнили быстро и качественно молодцы ребята!</p>
+            <footer><b>Акмарал Сундетова</b><span>Яндекс Карты · ноябрь 2026</span></footer>
+          </article>
+        </div>
+
+        <p class="reviews-more">Все отзывы — на <a href="https://2gis.kz/astana/firm/70000001111395267/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a>, <a href="https://yandex.kz/maps/org/nivelirler_zhondeu/142246813332/reviews/" target="_blank" rel="noopener noreferrer">Яндекс Картах</a> и <a href="https://maps.google.com/?cid=6661088639243823043" target="_blank" rel="noopener noreferrer">Google Maps</a>.</p>
       </div>
     </section>
 
